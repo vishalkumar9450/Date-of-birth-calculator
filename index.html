@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Utility Hub - Free Online Tools</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #f4f7f6; color: #333; padding: 20px; text-align: center; }
+        header { margin-bottom: 30px; background: #007bff; color: white; padding: 20px; border-radius: 8px; }
+        .container { max-width: 600px; margin: 0 auto; }
+        .tool-card { background: white; padding: 25px; margin-bottom: 25px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: left; }
+        .tool-card h2 { color: #007bff; margin-bottom: 15px; border-bottom: 2px solid #f4f7f6; padding-bottom: 5px; }
+        label { font-weight: bold; display: block; margin-top: 10px; }
+        input { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; }
+        button { width: 100%; background: #28a745; color: white; border: none; padding: 12px; font-size: 16px; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+        button:hover { background: #218838; }
+        .result { margin-top: 15px; padding: 12px; background: #e2f0d9; color: #385d12; border-radius: 5px; font-weight: bold; display: none; text-align: center; }
+        #qrcode { text-align: center; margin-top: 15px; }
+        #qrcode img { max-width: 150px; margin: 0 auto; }
+        .ad-placeholder { background: #ebebeb; border: 2px dashed #bbb; padding: 15px; margin: 20px 0; border-radius: 5px; color: #777; font-size: 14px; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🚀 Smart Utility Hub</h1>
+        <p>मुफ़्त और तेज़ ऑनलाइन टूल्स - आपकी रोज़ाना की ज़रूरतों के लिए</p>
+    </header>
+
+    <div class="container">
+        <!-- विज्ञापन की जगह (कमाई के लिए) -->
+        <div class="ad-placeholder">💰 Google AdSense Ads यहाँ दिखेंगे (जब वेबसाइट लाइव होगी)</div>
+
+        <!-- TOOL 1: AGE CALCULATOR -->
+        <div class="tool-card">
+            <h2>📅 1. Age Calculator (उम्र का पता लगाएं)</h2>
+            <label for="dob">अपनी जन्मतिथि चुनें:</label>
+            <input type="date" id="dob">
+            <button onclick="calculateAge()">Calculate Age</button>
+            <div id="ageResult" class="result"></div>
+        </div>
+
+        <!-- TOOL 2: QR CODE GENERATOR -->
+        <div class="tool-card">
+            <h2>🔍 2. Free QR Code Generator</h2>
+            <label for="qrText">कोई भी वेबसाइट लिंक या टेक्स्ट डालें:</label>
+            <input type="text" id="qrText" placeholder="https://example.com या अपना नाम">
+            <button onclick="generateQR()">Generate QR Code</button>
+            <div id="qrcode"></div>
+        </div>
+
+        <div class="ad-placeholder">💰 कमाई के लिए दूसरा विज्ञापन यहाँ आएगा</div>
+    </div>
+
+    <script>
+        // Age Calculation Logic
+        function calculateAge() {
+            const dobValue = document.getElementById('dob').value;
+            if (!dobValue) {
+                alert('कृपया जन्मतिथि चुनें!');
+                return;
+            }
+            const dob = new Date(dobValue);
+            const today = new Date();
+            
+            let age = today.getFullYear() - dob.getFullYear();
+            const m = today.getMonth() - dob.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+                age--;
+            }
+            
+            const resultDiv = document.getElementById('ageResult');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `आपकी उम्र ${age} वर्ष है! 🎉`;
+        }
+
+        // QR Code Generation Logic
+        function generateQR() {
+            const text = document.getElementById('qrText').value;
+            const qrDiv = document.getElementById('qrcode');
+            qrDiv.innerHTML = ""; // पुराना कोड साफ़ करें
+            
+            if (!text) {
+                alert('कृपया कुछ टेक्स्ट या लिंक डालें!');
+                return;
+            }
+            
+            // गूगल की फ्री API का उपयोग करके QR कोड इमेज बनाना
+            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(text)}`;
+            const img = document.createElement('img');
+            img.src = qrUrl;
+            qrDiv.appendChild(img);
+        }
+    </script>
+</body>
+</html>
