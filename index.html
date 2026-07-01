@@ -1,12 +1,132 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Utility Hub - Age Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 450px;
+            width: 100%;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        .header-banner {
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .header-banner h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+        .header-banner p {
+            margin: 5px 0 0 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .calculator-box {
+            padding: 25px;
+        }
+        .title {
+            font-size: 20px;
+            color: #0056b3;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        .btn-calc {
+            width: 100%;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-calc:hover {
+            background-color: #218838;
+        }
+        .result-box {
+            margin-top: 20px;
+            background-color: #e2f0d9;
+            color: #385723;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-banner">
+        <h2>🚀 Smart Utility Hub</h2>
+        <p>मुफ़्त और तेज़ ऑनलाइन टूल्स - आपकी रोज़ाना की ज़रूरतों के लिए</p>
+    </div>
+
+    <div class="calculator-box">
+        <div class="title">📅 1. Age Calculator (उम्र का पता लगाएं)</div>
+
+        <div class="form-group">
+            <label for="birthdate">अपनी जन्मतिथि चुनें:</label>
+            <input type="date" id="birthdate">
+        </div>
 
         <button class="btn-calc" onclick="calculateExactAge()">Calculate Age</button>
 
-        <!-- Result yahan dikhega saal, mahine aur din ke saath -->
         <div id="result-output" class="result-box"></div>
     </div>
 </div>
 
 <script>
+window.onload = function() {
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    let mm = today.getMonth() + 1; 
+    let dd = today.getDate();
+
+    if (dd < 10) dd = '0' + dd;
+    if (mm < 10) mm = '0' + mm;
+
+    const formattedToday = yyyy + '-' + mm + '-' + dd;
+    document.getElementById('birthdate').value = formattedToday;
+};
+
 function calculateExactAge() {
     const birthInput = document.getElementById("birthdate").value;
     
@@ -22,20 +142,17 @@ function calculateExactAge() {
     let months = today.getMonth() - birthDate.getMonth();
     let days = today.getDate() - birthDate.getDate();
 
-    // Din negative hone par pichle mahine se borrow karein
     if (days < 0) {
         months--;
         const lastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
         days += lastMonth.getDate();
     }
 
-    // Mahine negative hone par saal se borrow karein
     if (months < 0) {
         years--;
         months += 12;
     }
 
-    // Result box ko screen par dikhana aur text badalna
     const resultDiv = document.getElementById("result-output");
     resultDiv.innerHTML = `आपकी उम्र ${years} वर्ष, ${months} महीने और ${days} दिन है! 🎉`;
     resultDiv.style.display = "block";
